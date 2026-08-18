@@ -9,8 +9,6 @@ from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from tensorflow.keras.models import load_model
 from fpdf import FPDF
 import matplotlib.pyplot as plt
-from ultralytics import YOLO
-
 # -----------------------------
 # Flask Config
 # -----------------------------
@@ -20,7 +18,8 @@ os.makedirs(app.config["UPLOAD_FOLDER"], exist_ok=True)
 
 # -----------------------------
 # Load Keras classification model
-best_model = load_model(r"C:\Users\ASHAN\Desktop\waste detection model\waste detection app\efficientnet_b0_best.keras")
+model_path = os.path.join(os.path.dirname(__file__), "efficientnet_b0_best.keras")
+best_model = load_model(model_path)
 IMG_SIZE = 128
 
 CLASS_LABELS = ['biological', 'brown-glass', 'cardboard', 'green-glass',
@@ -31,9 +30,7 @@ NON_RECYCLABLE = ["trash", "biological", "shoes"]
 
 stats = {}
 
-# -----------------------------
-# Load YOLOv8 model
-yolo_model = YOLO(r"C:\Users\ASHAN\Desktop\waste detection model\waste detection app\best.pt")
+
 
 # -----------------------------
 # Preprocess image for classification
@@ -140,56 +137,7 @@ def download_pdf():
 def download_csv():
     return send_file("waste_log.csv", as_attachment=True)
 
-# -----------------------------
-# Real-time camera detection
-@app.route("/camera")
-def camera():
-    return render_template("camera.html")
 
-def generate_frames():
-    cap = cv2.VideoCapture(0)
-    while True:
-        success, frame = cap.read()
-        if not success:
-            break
-
-        results = yolo_model(frame)[0]
-        boxes = results.boxes.xyxy.cpu().numpy()
-        confidences = results.boxes.conf.cpu().numpy()
-        class_ids = results.boxes.cls.cpu().numpy().astype(int)
-
-        for i, box in enumerate(boxes):
-            x1, y1, x2, y2 = map(int, box)
-            label = yolo_model.names[class_ids[i]]
-            confidence = confidences[i]
-
-            # 🎨 Color based on confidence
-            if confidence >= 0.80:
-                color = (0, 255, 0)   # Green
-            elif confidence >= 0.50:
-                color = (0, 255, 255) # Yellow
-            else:
-                color = (0, 0, 255)   # Red
-
-            # Draw box & label
-            cv2.rectangle(frame, (x1, y1), (x2, y2), color, 2)
-            cv2.putText(frame, f"{label} {confidence*100:.1f}%", (x1, y1 - 10),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, color, 2)
-
-            # ✅ Log only high-confidence detections
-            if confidence >= 0.80:
-                log_prediction(label)
-
-        # Encode frame for streaming
-        ret, buffer = cv2.imencode('.jpg', frame)
-        frame_bytes = buffer.tobytes()
-        yield (b'--frame\r\n'
-               b'Content-Type: image/jpeg\r\n\r\n' + frame_bytes + b'\r\n')
-
-@app.route('/video_feed')
-def video_feed():
-    return Response(generate_frames(),
-                    mimetype='multipart/x-mixed-replace; boundary=frame')
 
 # -----------------------------
 # Run Flask
