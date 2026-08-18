@@ -2,14 +2,14 @@
   "version": 2,
   "builds": [
     {
-      "src": "waste detection app/app.py",
+      "src": "app.py",
       "use": "@vercel/python"
     }
   ],
   "routes": [
     {
       "src": "/(.*)",
-      "dest": "waste detection app/app.py"
+      "dest": "app.py"
     }
   ]
 }
