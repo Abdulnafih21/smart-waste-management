@@ -36,20 +36,24 @@
         <h2 class="text-success fw-bold">✅ Classification Result</h2>
 
         <!-- Classified Image -->
-        <img src="{{ url_for('static', filename='uploads/' + image) }}" class="result-image mt-3">
+        <img src="{{ image_url }}" class="result-image mt-3">
 
         <!-- Predicted Class & Confidence -->
         <h3 class="mt-4">Predicted Class: <span class="text-primary fw-bold">{{ label }}</span></h3>
         <h5 class="text-secondary">Confidence: {{ confidence }}</h5>
 
         <!-- Result Message -->
-        {% if label.lower() in ["plastic", "metal", "green-glass", "white-glass", "brown-glass"] %}
+        {% if 'Recyclable' in bin_type %}
             <div class="alert alert-success mt-3 shadow-sm">
-                ♻️ <b>Recyclable:</b> Please place this item in the <b>Recycling Bin</b>.
+                ♻️ <b>{{ bin_type }}</b>: Please place this item in the Recycling Bin.
+            </div>
+        {% elif 'Compostable' in bin_type %}
+            <div class="alert alert-warning mt-3 shadow-sm">
+                🍂 <b>{{ bin_type }}</b>: Please place this item in the Compost Bin.
             </div>
         {% else %}
             <div class="alert alert-danger mt-3 shadow-sm">
-                🚮 <b>General Waste:</b> Please dispose of this item in the <b>General Waste Bin</b>.
+                🚮 <b>{{ bin_type }}</b>: Please dispose of this item in the General Waste Bin.
             </div>
         {% endif %}
 

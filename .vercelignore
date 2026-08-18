@@ -1,0 +1,9 @@
+*.keras
+*.pt
+*.pkl
+venv/
+__pycache__/
+*.ipynb
+waste_log.csv
+waste_report.pdf
+convert_to_tflite.py

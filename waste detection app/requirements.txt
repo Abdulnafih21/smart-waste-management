@@ -1,9 +1,4 @@
-Flask
-numpy
-opencv-python
-tensorflow
-pandas
-matplotlib
-fpdf
-scikit-learn
-ultralytics
+Flask==3.0.0
+numpy==1.26.4
+Pillow==10.2.0
+tflite-runtime==2.14.0
