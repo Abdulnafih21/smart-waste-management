@@ -127,25 +127,10 @@ waste detection app/
 </p>
 
 
-## 👤 Authors
-
-Developed by [Udara Chamidu](https://github.com/UdaraChamidu) and [Ashan Sanjana](https://github.com/Ashansanjana)))
-
----
-
-## 🤝 Contributing
-
-Pull requests and suggestions are welcome! For major changes, open an issue first to discuss what you would like to change.
-
----
 
 ## ⚠️ Notes
 
 - **Model files are not included due to size.** You must train or obtain your own models and update their paths in `app.py`.
 - For deployment, set `debug=False` in `app.py`.
 
----
 
-## 📬 Contact
-
-For questions, reach out via [GitHub Issues](https://github.com/UdaraChamidu/Image-Processing-Based-Smart-Waste-Management-System/issues).
