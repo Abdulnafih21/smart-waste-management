@@ -34,10 +34,13 @@ ALLOWED_CLASSES = {
     'cardboard': 'Cardboard 📦',
     'metal': 'Metal 🥫',
     'plastic': 'Plastic 🧴',
-    'biological': 'Food Waste 🍎'
+    'biological': 'Food Waste 🍎',
+    'brown-glass': 'Glass 🫙',
+    'green-glass': 'Glass 🫙',
+    'white-glass': 'Glass 🫙'
 }
 
-RECYCLABLE = ["paper", "cardboard", "metal", "plastic"]
+RECYCLABLE = ["paper", "cardboard", "metal", "plastic", "brown-glass", "green-glass", "white-glass"]
 
 def preprocess_image(image_bytes):
     img = Image.open(io.BytesIO(image_bytes)).convert('RGB')
