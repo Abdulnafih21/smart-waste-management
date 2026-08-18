@@ -1,13 +1,12 @@
 # ♻️ Image Processing Based Smart Waste Management System
 
-An intelligent web application for automated waste classification using deep learning and real-time object detection. Users can upload images of waste items or use their camera for live detection, helping to identify recyclable and non-recyclable materials to streamline waste management and promote environmental sustainability.
+An intelligent web application for automated waste classification using deep learning. Users can upload images of waste items to identify recyclable and non-recyclable materials to streamline waste management and promote environmental sustainability.
 
 ---
 
 ## 🚀 Features
 
 - **Image Classification:** Upload waste images to predict their category (e.g., plastic, metal, glass, trash, etc.).
-- **Real-Time Detection:** Use your device camera for live waste detection with bounding boxes and labels.
 - **Statistics Dashboard:** Visualize classification statistics with interactive charts. 
 - **Downloadable Reports:** Export classification results as CSV or PDF for record-keeping and analysis.
 - **Modern UI:** Clean, responsive interface powered by Bootstrap.
@@ -18,7 +17,6 @@ An intelligent web application for automated waste classification using deep lea
 
 The system is powered by:
 - **EfficientNet-B0 Keras Model:** For image classification of waste types.
-- **YOLOv8 Model:** For real-time object detection using your camera.
 - **Flask Web Server:** Handles user requests and serves the web app.
 - **Matplotlib & FPDF:** For chart visualization and PDF report generation.
 
@@ -41,9 +39,8 @@ Waste items are categorized into recyclable (plastic, glass, metal, paper, cardb
    ```
 
 3. **Model Files:**
-   - Ensure the following model files exist at the specified paths in `app.py`:
+   - Ensure the following model file exists in `app.py`:
      - EfficientNet model: `efficientnet_b0_best.keras`
-     - YOLOv8 model: `best.pt`
    - Update the file paths in `app.py` as needed for your environment.
 
 ---
@@ -60,7 +57,6 @@ Waste items are categorized into recyclable (plastic, glass, metal, paper, cardb
 
 3. **Main Features:**
    - **Upload Image:** Classify waste by uploading an image.
-   - **Camera Detection:** Click "Use Camera for Real-Time Detection" for live classification.
    - **View Statistics:** Check cumulative classification stats and download reports (CSV/PDF).
 
 ---
@@ -73,10 +69,8 @@ waste detection app/
 ├── app.py                  # Main Flask backend
 ├── requirements.txt        # Python dependencies
 ├── efficientnet_b0_best.keras   # Keras classification model (not included)
-├── best.pt                 # YOLOv8 detection model (not included)
 ├── templates/              # HTML templates for UI
 │   ├── index.html
-│   ├── camera.html
 │   ├── result.html
 │   └── report.html
 ├── static/
@@ -97,7 +91,6 @@ waste detection app/
 - Flask
 - TensorFlow / Keras
 - OpenCV
-- Ultralytics (YOLO)
 - Matplotlib
 - FPDF
 
@@ -149,7 +142,6 @@ Pull requests and suggestions are welcome! For major changes, open an issue firs
 ## ⚠️ Notes
 
 - **Model files are not included due to size.** You must train or obtain your own models and update their paths in `app.py`.
-- For best camera results, use Chrome or Firefox. Some browsers may restrict webcam access.
 - For deployment, set `debug=False` in `app.py`.
 
 ---
