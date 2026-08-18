@@ -6,9 +6,14 @@ from PIL import Image
 import io
 
 try:
-    import tflite_runtime.interpreter as tflite
+    from ai_edge_litert.interpreter import Interpreter
 except ImportError:
-    import tensorflow.lite as tflite
+    try:
+        import tflite_runtime.interpreter as _tflite
+        Interpreter = _tflite.Interpreter
+    except ImportError:
+        import tensorflow.lite as _tflite
+        Interpreter = _tflite.Interpreter
 
 # -----------------------------
 # Flask Config
@@ -18,7 +23,7 @@ app = Flask(__name__)
 # -----------------------------
 # Load TFLite classification model
 model_path = os.path.join(os.path.dirname(__file__), "model.tflite")
-interpreter = tflite.Interpreter(model_path=model_path)
+interpreter = Interpreter(model_path=model_path)
 interpreter.allocate_tensors()
 
 input_details = interpreter.get_input_details()
